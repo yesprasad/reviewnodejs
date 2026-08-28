@@ -1,0 +1,12 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Review Node API", "version": "1.0.0", "description": "Sample API for code-review tooling experiments." },
+  "servers": [{ "url": "http://localhost:3000" }],
+  "paths": {
+    "/health": { "get": { "summary": "Health check", "responses": { "200": { "description": "Service is healthy" } } } },
+    "/projects": { "get": { "summary": "List projects", "parameters": [{ "name": "includeInactive", "in": "query", "schema": { "type": "boolean" } }], "responses": { "200": { "description": "Project list" } } } },
+    "/projects/{projectId}/summary": { "get": { "summary": "Summarize project reviews", "parameters": [{ "$ref": "#/components/parameters/ProjectId" }], "responses": { "200": { "description": "Review summary" } } } },
+    "/reviews/{id}": { "get": { "summary": "Get a review", "parameters": [{ "$ref": "#/components/parameters/ReviewId" }], "responses": { "200": { "description": "Review" }, "404": { "description": "Not found" } } } }
+  },
+  "components": { "parameters": { "ProjectId": { "name": "projectId", "in": "path", "required": true, "schema": { "type": "string" } }, "ReviewId": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } } } }
+}

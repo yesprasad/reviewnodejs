@@ -1,0 +1,6 @@
+{
+  "name": "@reviewnode/api", "version": "1.0.0", "private": true,
+  "main": "dist/index.js", "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "lint": "tsc -p tsconfig.json --noEmit", "test": "jest --config ../../jest.config.js --runInBand --runTestsByPath src/app.test.ts" },
+  "dependencies": { "@reviewnode/domain": "1.0.0", "@reviewnode/shared": "1.0.0", "express": "^5.0.1" }
+}

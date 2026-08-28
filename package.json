@@ -1,0 +1,28 @@
+{
+  "name": "reviewnodejs",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TypeScript Express monorepo for code-review tooling experiments",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build:deps": "npm run build --workspace=@reviewnode/shared && npm run build --workspace=@reviewnode/domain",
+    "build": "npm run build:deps && npm run build --workspace=@reviewnode/api",
+    "dev": "npm run dev --workspace=@reviewnode/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "validate": "npm run build:deps && npm run lint && npm run typecheck && npm test && npm run build --workspace=@reviewnode/api"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "@types/express": "^5.0.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
