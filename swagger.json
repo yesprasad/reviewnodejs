@@ -5,8 +5,17 @@
   "paths": {
     "/health": { "get": { "summary": "Health check", "responses": { "200": { "description": "Service is healthy" } } } },
     "/projects": { "get": { "summary": "List projects", "parameters": [{ "name": "includeInactive", "in": "query", "schema": { "type": "boolean" } }], "responses": { "200": { "description": "Project list" } } } },
+    "/reviews": {
+      "get": { "summary": "List reviews", "parameters": [
+        { "name": "projectId", "in": "query", "schema": { "type": "string" } },
+        { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+        { "name": "pageSize", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 } }
+      ], "responses": { "200": { "description": "Paginated review list" }, "400": { "description": "Invalid pagination" } } },
+      "post": { "summary": "Create a review", "parameters": [{ "name": "x-actor", "in": "header", "schema": { "type": "string" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateReview" } } } }, "responses": { "201": { "description": "Created review" }, "404": { "description": "Project not found" } } }
+    },
     "/projects/{projectId}/summary": { "get": { "summary": "Summarize project reviews", "parameters": [{ "$ref": "#/components/parameters/ProjectId" }], "responses": { "200": { "description": "Review summary" } } } },
-    "/reviews/{id}": { "get": { "summary": "Get a review", "parameters": [{ "$ref": "#/components/parameters/ReviewId" }], "responses": { "200": { "description": "Review" }, "404": { "description": "Not found" } } } }
+    "/reviews/{id}": { "get": { "summary": "Get a review", "parameters": [{ "$ref": "#/components/parameters/ReviewId" }], "responses": { "200": { "description": "Review" }, "404": { "description": "Not found" } } } },
+    "/audit-events": { "get": { "summary": "List audit events", "parameters": [{ "name": "entityId", "in": "query", "schema": { "type": "string" } }], "responses": { "200": { "description": "Audit event list" } } } }
   },
-  "components": { "parameters": { "ProjectId": { "name": "projectId", "in": "path", "required": true, "schema": { "type": "string" } }, "ReviewId": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } } } }
+  "components": { "parameters": { "ProjectId": { "name": "projectId", "in": "path", "required": true, "schema": { "type": "string" } }, "ReviewId": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } } }, "schemas": { "CreateReview": { "type": "object", "required": ["projectId", "author", "score"], "properties": { "projectId": { "type": "string" }, "author": { "type": "string" }, "score": { "type": "integer", "minimum": 0, "maximum": 100 } } } } }
 }

@@ -19,7 +19,9 @@ npm run validate
 npm run dev
 ```
 
-The API listens on `http://localhost:3000`. Check `GET /health`, `GET /projects`, and `GET /reviews/:id`. The OpenAPI document is served at `GET /swagger.json`.
+The API listens on `http://localhost:3000`. Check `GET /health`, `GET /projects`, `GET /reviews`, `GET /reviews/:id`, and `GET /audit-events`. The OpenAPI document is available from the repository at `swagger.json`.
+
+Requests may provide `x-request-id` and `x-actor` headers. Review creation is available through `POST /reviews`; paginated review results accept `page`, `pageSize`, and `projectId` query parameters.
 
 ## Review-tool workflow
 
